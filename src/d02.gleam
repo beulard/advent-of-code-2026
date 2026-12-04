@@ -3,26 +3,26 @@ import gleam/list
 import gleam/order
 import gleam/string
 
+fn value(x: String) -> Int {
+  case x {
+    "r" -> 0
+    "o" -> 1
+    "y" -> 2
+    "g" -> 3
+    "b" -> 4
+    "v" -> 5
+    _ -> panic
+  }
+}
+
+fn dist(from: String, to: String) {
+  case string.compare(from, to) {
+    order.Eq -> 6
+    _ -> { value(to) + 6 - value(from) } % 6
+  }
+}
+
 pub fn d02_p1(input: String) -> String {
-  let value = fn(x: String) -> Int {
-    case x {
-      "r" -> 0
-      "o" -> 1
-      "y" -> 2
-      "g" -> 3
-      "b" -> 4
-      "v" -> 5
-      _ -> panic
-    }
-  }
-
-  let dist = fn(from: String, to: String) {
-    case string.compare(from, to) {
-      order.Eq -> 6
-      _ -> { value(to) + 6 - value(from) } % 6
-    }
-  }
-
   let total =
     input
     |> string.split("")
@@ -32,24 +32,6 @@ pub fn d02_p1(input: String) -> String {
 }
 
 pub fn d02_p2(input: String) -> String {
-  let value = fn(x: String) -> Int {
-    case x {
-      "r" -> 6
-      "o" -> 1
-      "y" -> 2
-      "g" -> 3
-      "b" -> 4
-      "v" -> 5
-      _ -> panic
-    }
-  }
-  let dist = fn(from: String, to: String) {
-    case string.compare(from, to) {
-      order.Eq -> 6
-      _ -> { value(to) + 6 - value(from) } % 6
-    }
-  }
-
   // Starting on red -> the best move is r, then v, then b, then g, then y, then o
 
   let counts =
