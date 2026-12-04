@@ -1,5 +1,6 @@
 import d01
 import d02
+import d03
 import gleam/io
 import simplifile
 
@@ -23,4 +24,9 @@ pub fn main() {
   io.println("Day 2")
   io.println("  Part 1: " <> d02.d02_p1(d02_input))
   io.println("  Part 2: " <> d02.d02_p2(d02_input))
+
+  let d03_input = get_input("inputs/03.txt")
+  io.println("Day 3")
+  io.println("  Part 1: " <> d03.d03_p1(d03_input))
+  // io.println("  Part 2: " <> d03.d03_p2(d03_input))
 }
